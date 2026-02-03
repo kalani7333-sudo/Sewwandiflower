@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sewwandi Flowers and Gifts</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)), 
+                        url('background.png') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.5);
+            text-align: center;
+            padding: 60px 20px;
+            backdrop-filter: blur(3px);
+        }
+
+        header h1 { color: #d81b60; font-size: 3.5em; margin-bottom: 10px; text-shadow: 2px 2px 4px white; }
+        header p { font-size: 1.5em; font-style: italic; color: #444; }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.6); /* පසුබිම තවත් පැහැදිලි වීමට transparency වැඩි කළා */
+            border-radius: 20px;
+        }
+
+        h2 { text-align: center; color: #ad1457; border-bottom: 2px solid #ad1457; padding-bottom: 10px; margin-top: 40px; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 20px; }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .card img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; }
+        .price { font-weight: bold; font-size: 1.2em; display: block; margin: 10px 0; color: #d81b60; }
+        
+        .buy-btn {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        .custom-order {
+            background: rgba(252, 228, 236, 0.8);
+            padding: 30px;
+            margin-top: 50px;
+            text-align: center;
+            border-radius: 15px;
+            border: 2px dashed #d81b60;
+        }
+
+        .custom-order textarea { width: 80%; height: 80px; margin: 10px 0; padding: 10px; border-radius: 10px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Sewwandi Flowers and Gifts</h1>
+    <p>"ජීවිතයේ සුන්දර අවස්ථාවන් තවත් අර්ථවත් කරගන්න..."</p>
+</header>
+
+<div class="container">
+    <h2>Flowers Bouquet</h2>
+    <div class="grid">
+        <script>
+            const flowerPrices = [1000, 1300, 1500, 1800, 2000, 2400, 2700, 3000, 3500, 4000];
+            flowerPrices.forEach((price, index) => {
+                document.write(`
+                    <div class="card">
+                        <img src="A${index + 1}.jpeg" alt="Flower">
+                        <span class="price">Rs. ${price}/=</span>
+                        <a href="https://wa.me/94743153988?text=Order: Flower Bouquet A${index+1} (Rs.${price})" class="buy-btn">Buy Now</a>
+                    </div>
+                `);
+            });
+        </script>
+    </div>
+
+    <h2>Gift Boxes</h2>
+    <div class="grid">
+        <script>
+            for(let i=1; i<=15; i++) {
+                let price = 1000 + (i-1) * 500;
+                document.write(`
+                    <div class="card">
+                        <img src="G${i}.png" alt="Gift">
+                        <span class="price">Rs. ${price}/=</span>
+                        <a href="https://wa.me/94743153988?text=Order: Gift Box G${i} (Rs.${price})" class="buy-btn">Buy Now</a>
+                    </div>
+                `);
+            }
+        </script>
+    </div>
+
+    <div class="custom-order">
+        <h3>ඔබට අවශ්‍ය පරිදි ඕඩර් කරන්න</h3>
+        <textarea id="customMsg" placeholder="ඔබේ අවශ්‍යතාවය මෙහි සඳහන් කරන්න..."></textarea><br>
+        <button onclick="sendCustomOrder()" class="buy-btn" style="background-color: #d81b60;">Order via WhatsApp</button>
+    </div>
+
+    <div style="text-align: center; margin-top: 50px; padding: 10px; border-top: 1px solid #ddd;">
+        <p style="font-size: 0.9em; color: #666;">Visitors Count:</p>
+        <img src="https://www.cutercounter.com/hits.php?id=gvqapx&nd=6&style=1" border="0" alt="visitor counter">
+    </div>
+</div>
+
+<script>
+    function sendCustomOrder() {
+        let msg = document.getElementById('customMsg').value;
+        if(msg) {
+            window.open("https://wa.me/94743153988?text=" + encodeURIComponent("Custom Order: " + msg), '_blank');
+        } else {
+            alert("කරුණාකර පණිවිඩයක් ඇතුළත් කරන්න.");
+        }
+    }
+</script>
+
+</body>
+</html>
